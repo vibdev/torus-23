@@ -25,7 +25,15 @@ With Git and [elan](https://github.com/leanprover/elan) installed, run the follo
 ```sh
 git clone https://github.com/vibdev/torus-23.git
 cd torus-23
-lake exe cache get Torus
+lake exe cache get Mathlib.Algebra.Order.Archimedean.Real.Basic \
+  Mathlib.Basic.Real.Basic \
+  Mathlib.Tactic.FieldSimp \
+  Mathlib.Tactic.GCongr \
+  Mathlib.Tactic.Linarith \
+  Mathlib.Tactic.NormNum \
+  Mathlib.Tactic.Positivity \
+  Mathlib.Tactic.Ring \
+  Mathlib.Topology.Instances.AddCircle.Real
 lake build
 lake env lean Audit.lean
 ```
