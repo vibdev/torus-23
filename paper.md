@@ -2,11 +2,11 @@
 
 *Research note for independent review · AI-assisted draft*
 
-**Abstract.** We construct a point $(x,y)$ on the two-torus such that $1,x,y$ are rationally independent and the orbit $\{2^a3^b(x,y):a,b\ge0\}$ avoids an open square. The orbit projects densely onto each circle, yet its closure is not a finite union of translated subtori. This answers the question in Yu’s Remark 1.10 and disproves his Conjecture 1.4 in dimension two. For a rational translate of our point we also show that an open axis-parallel square returns at one of these times exactly when its side length exceeds $1/10$.
+**Abstract.** We construct a point $(x,y)$ on the two-torus such that $1,x,y$ are rationally independent and the orbit $\{2^a3^b(x,y):a,b\ge0\}$ avoids an open square. The orbit projects densely onto each circle, yet its closure is not a finite union of translated subtori. This gives a negative answer to Yu’s Remark 1.10 and a counterexample to Conjecture 1.4 in dimension two. For a rational translate of our point we also show that an open axis-parallel square returns at one of these times exactly when its side length exceeds $1/10$.
 
 ## 1. A planar obstruction
 
-Furstenberg’s circle theorem [F, Theorem IV.1] says that the multiples $2^a3^b x$ of any irrational $x$ are dense modulo one. What if we must use the **same** multiplier for two coordinates? Yu [Y, Theorem 1.7] proved density for a totally irrational pair with a third multiplier, five. He asked whether two and three alone suffice [Y, Remark 1.10]. We give a negative answer.
+Furstenberg’s circle theorem [F, Theorem IV.1] says that the multiples $2^a3^b x$ of any irrational $x$ are dense modulo one. What if we must use the **same** multiplier for two coordinates? Yu [Y, Theorem 1.7] proved density for a totally irrational pair with a third multiplier, five. He asked whether two and three alone suffice [Y, Remark 1.10]. We give a negative answer. The [Lean formalization](https://github.com/vibdev/torus-23) includes the question and its negation. Independent review and priority checks remain open.
 
 Write $\mathbb T=\mathbb R/\mathbb Z$, let $\|t\|$ be distance to the nearest integer, and set
 $$

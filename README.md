@@ -1,12 +1,20 @@
 # A nondense orbit of ×2 and ×3 on the two-torus
 
-[Read the six-page paper](paper.pdf) · [Markdown source](paper.md) · [Lean theorem](Torus.lean)
+[Paper (6 pages)](paper.pdf) · [Source](paper.md) · [Question](Torus/Yu.lean) · [Answer](Torus/Answer.lean) · [Full statement](Torus/Statements.lean)
 
-**Research draft for independent review.** The construction, exposition and Lean formalization were developed with substantial AI assistance. Independent checks of the statement and pointers to earlier work are welcome.
+[![Verify Lean](https://github.com/vibdev/torus-23/actions/workflows/verify.yml/badge.svg)](https://github.com/vibdev/torus-23/actions/workflows/verify.yml)
+
+**Draft for independent review.** Lean checks the results below. Human mathematical review and the search for prior work are open. AI assisted substantially with the construction, writing and formalization.
+
+## A short route through the proof
+
+1. Compare [Yu’s Remark 1.10, p. 3](https://arxiv.org/pdf/2009.00441#page=3) with [Yu.lean](Torus/Yu.lean). Does the orbit of every totally irrational point remain dense when we drop multiplication by five? The same multiplier acts on both coordinates.
+2. Read [Answer.lean](Torus/Answer.lean). It proves `¬ Yu.remark1_10` by transferring independence and non-density from real lifts to the torus. The three-generator theorem is included in the question file for context only.
+3. For the stronger claims, compare [Statements.lean](Torus/Statements.lean) with Theorem 1 and Proposition 2 in the paper. [Proofs.lean](Torus/Proofs.lean) connects both to [one construction](Torus.lean).
+
+Both statement files import just one Mathlib module. You can read either without following any local imports. We welcome [corrections and references](https://github.com/vibdev/torus-23/issues), particularly concerning the formulation of the question and any earlier resolution.
 
 ## The result
-
-Can two irrational rotations each have a dense orbit under multiplication by 2 and 3, yet miss an open square when the same multiplier acts on both coordinates?
 
 We construct real numbers $x,y$ with $1,x,y$ linearly independent over the rationals. For every $h=2^a3^b$ with $a,b$ nonnegative integers,
 
@@ -25,24 +33,10 @@ With Git and [elan](https://github.com/leanprover/elan) installed, run the follo
 ```sh
 git clone https://github.com/vibdev/torus-23.git
 cd torus-23
-lake exe cache get Mathlib.Algebra.Order.Archimedean.Real.Basic \
-  Mathlib.Basic.Real.Basic \
-  Mathlib.Tactic.FieldSimp \
-  Mathlib.Tactic.GCongr \
-  Mathlib.Tactic.Linarith \
-  Mathlib.Tactic.NormNum \
-  Mathlib.Tactic.Positivity \
-  Mathlib.Tactic.Ring \
-  Mathlib.Topology.Instances.AddCircle.Real
-lake build
-lake env lean Audit.lean
+./verify.sh
 ```
 
-The [audit](Audit.lean) should report only the standard Lean axioms for the combined theorem.
-
-```text
-'Torus23.torus23' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
+[The verification script](verify.sh) downloads the relevant Mathlib cache, checks imports, builds both proofs and runs [Audit.lean](Audit.lean). The audit checks their types and fails if either proof or the underlying construction uses axioms outside `propext`, `Classical.choice` and `Quot.sound`.
 
 ## What Lean checks
 
