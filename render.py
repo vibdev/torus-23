@@ -23,7 +23,7 @@ body = re.sub(r"(?m)^== (?=[2-5]\.|Appendix)", "#pagebreak(weak:true)\n== ", bod
 body = body.replace("table.hline()", "table.hline(stroke: .3pt + muted)")
 body = body.replace("columns: 5,", "columns: (20%, 14%, 14%, 14%, 30%),")
 body = re.sub(r"(?m)^- #strong\[(.*?)\] (.+)$", r"#refentry[\1][\2]", body)
-body = re.sub(r"(?m)^#emph\[(Research note.*?)\]$", r"#byline[\1]", body)
+body = re.sub(r"(?m)^#emph\[(Rusty.*?)\]$", r"#byline[\1]", body)
 body = re.sub(r"(?m)^#strong\[Abstract\.\] (.+)$", r"#summary[\1]", body)
 body = body.replace("== 2.", "#set par(leading:.57em,spacing:.81em)\n== 2.")
 body = body.replace("== 3.", "#set par(leading:.60em,spacing:.92em)\n== 3.")

@@ -1,4 +1,4 @@
-#set document(title:"A nondense orbit of ×2 and ×3 on the two-torus")
+#set document(author:"Rusty", date:none, title:"A nondense orbit of ×2 and ×3 on the two-torus")
 #let ink = rgb("#1b1b19")
 #let muted = rgb("#52605d")
 #let accent = rgb("#205e61")

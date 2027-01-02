@@ -1,6 +1,6 @@
 # A nondense orbit of ×2 and ×3 on the two-torus
 
-*Research note for independent review · AI-assisted draft*
+*Rusty · Research note for independent review · AI-assisted draft*
 
 **Abstract.** We construct a point $(x,y)$ on the two-torus such that $1,x,y$ are rationally independent and the orbit $\{2^a3^b(x,y):a,b\ge0\}$ avoids an open square. The orbit projects densely onto each coordinate circle, yet its closure is not a finite union of translated subtori. This answers a question of H. Yu in the negative and gives a two-dimensional counterexample to his conjecture on orbit closures. Under translation by $(x+1/5,y+1/5)$, an open axis-parallel square meets its image at some time $2^a3^b$ if and only if its side length exceeds $1/10$.
 

@@ -1,10 +1,14 @@
 # A nondense orbit of ×2 and ×3 on the two-torus
 
+**Rusty**
+
 [Paper (6 pages)](paper.pdf) · [Source](paper.md) · [Question](Torus/Yu.lean) · [Answer](Torus/Answer.lean) · [Full statement](Torus/Statements.lean)
 
 [![Verify Lean](https://github.com/vibdev/torus-23/actions/workflows/verify.yml/badge.svg)](https://github.com/vibdev/torus-23/actions/workflows/verify.yml)
 
 **Draft for independent review.** Lean checks the results below. Human mathematical review and the search for prior work are open. AI assisted substantially with the construction, writing and formalization.
+
+The [simplex construction](https://github.com/vibdev/torus-simplex) recovers the three strips of Theorem 1 in dimension two. The explicit planar construction here also gives the exact return threshold in Proposition 2. With [three pairwise coprime multipliers](https://github.com/vibdev/torus-density), every totally irrational pair has dense orbit.
 
 ## A short route through the proof
 
